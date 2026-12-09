@@ -259,20 +259,6 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
       <div class="card"><h3>Reuse what Pulse already has</h3><p>Perrine’s research, existing frameworks and past cases become the RAG knowledge base. No new data pipeline to build before the first pilot.</p></div>
       <div class="card"><h3>Cheap to run, fast to change</h3><p>Pay-as-you-go LLM calls, a free-tier vector store, and a simple web front end for the prototype. Scale only after pilot clients validate it.</p></div>
     </div>
-
-    <details>
-      <summary>🎤 Presenter notes — what to say while showing this (60 seconds)</summary>
-      <blockquote>“This is how I’d approach Be the Pulse. Instead of a free-form chatbot, I built the demo as a guided state machine — profile, footprint, benchmark, priorities, then a structured action plan. Every answer is grounded in retrieved sources, shown on the right, and no plan goes to a client without human review. For a small lab, I’d ship this narrow MVP for one client type first, reuse your existing research as the knowledge base, and scale only after pilot clients validate it.”</blockquote>
-      <ul>
-        <li><strong>If asked about tools:</strong> Azure OpenAI for the LLM layer, LangGraph or Copilot Studio for the conversation flow, a vector store over Pulse’s documents for RAG, Python for scoring and output.</li>
-        <li><strong>If asked what you haven’t used:</strong> Say so plainly — Perrine already said direct experience with every tool isn’t required. The pattern (grounded retrieval, structured output, human review) is what you’ve already shipped.</li>
-        <li><strong>If asked about risk:</strong> The agent never invents a benchmark — scores come from rules and data, the LLM only explains them, and a researcher reviews the final plan.</li>
-      </ul>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px">
-        <button class="btn secondary small" id="copyTalkBtn" type="button">Copy the 60-second script</button>
-        <span class="toast" id="talkToast"></span>
-      </div>
-    </details>
   </section>
 
   <footer>
@@ -521,13 +507,6 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(planText).then(function(){ toast.textContent='Plan copied.'; },function(){ toast.textContent='Copy was blocked in this view — use Download instead.'; }); }
     else{ toast.textContent='Copy isn\u2019t available in this view — use Download instead.'; }
   });
-  var TALK='This is how I\u2019d approach Be the Pulse. Instead of a free-form chatbot, I built the demo as a guided state machine \u2014 profile, footprint, benchmark, priorities, then a structured action plan. Every answer is grounded in retrieved sources, shown on the right, and no plan goes to a client without human review. For a small lab, I\u2019d ship this narrow MVP for one client type first, reuse your existing research as the knowledge base, and scale only after pilot clients validate it.';
-  document.getElementById('copyTalkBtn').addEventListener('click',function(){
-    var toast=document.getElementById('talkToast');
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(TALK).then(function(){ toast.textContent='Script copied.'; },function(){ toast.textContent='Copy blocked — the script is shown above.'; }); }
-    else{ toast.textContent='Copy isn\u2019t available here — the script is shown above.'; }
-  });
-
   start();
 })();
 </script>
